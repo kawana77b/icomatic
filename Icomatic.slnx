@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Icomatic.Test/Icomatic.Test.csproj" />
+  <Project Path="src/Icomatic/Icomatic.csproj" />
+</Solution>

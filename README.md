@@ -15,16 +15,16 @@ Binaries are available on the [release page](https://github.com/kawana77b/icomat
 
 See the [architecture overview](docs/architecture.md) for the code structure and processing flow.
 
-Install the .NET 10.0.402 SDK or a later stable .NET 10.0 SDK. `global.json` selects
+Install the .NET 10.0.405 SDK or a later stable .NET 10.0 SDK. `global.json` selects
 the latest installed compatible feature band and patch, excluding prereleases.
-Self-contained releases use .NET runtime 10.0.14.
+Self-contained releases use .NET runtime 10.0.16.
 
 ```bash
-dotnet restore Icomatic.sln
-dotnet build Icomatic.sln --no-restore -c Release
-dotnet test Icomatic.Test/Icomatic.Test.csproj --no-build --no-restore -c Release
-dotnet publish Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release
-dotnet publish Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release
+dotnet restore Icomatic.slnx
+dotnet build Icomatic.slnx --no-restore -c Release
+dotnet test src/Icomatic.Test/Icomatic.Test.csproj --no-build --no-restore -c Release
+dotnet publish src/Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release
+dotnet publish src/Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release
 ```
 
 The xUnit project, `Icomatic.Test`, covers resizing, transparent masks, output

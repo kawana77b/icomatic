@@ -11,19 +11,19 @@ template configuration file or database.
 
 ## Code structure
 
-Paths below are relative to `Icomatic/`.
+Paths below are relative to `src/Icomatic/`.
 
 | Location | Responsibility |
 | --- | --- |
-| [`Program.cs`](../Icomatic/Program.cs) | Entry point, command definitions, dependency registration, and command dispatch. |
-| [`Commands/`](../Icomatic/Commands) | Coordinates generation, template listing, and template details. Handlers share `ICommandHandler` and `BaseCommandHandler`. |
-| [`Services/`](../Icomatic/Services) | Template lookup, icon generation, image style operations, and image downloading. Interfaces live in `Contracts/`. |
-| [`Core/Domain/Models/`](../Icomatic/Core/Domain/Models) | Image wrapper, dimensions, supported formats, and icon styles. |
-| [`Core/Domain/Templates/`](../Icomatic/Core/Domain/Templates) | Built-in template categories and their output definitions. |
-| [`Core/Processing/`](../Icomatic/Core/Processing) | ImageMagick operations for rounded corners and circular masks. |
-| [`Core/Validation/`](../Icomatic/Core/Validation) | Validates generation arguments, prompts for missing selections, and returns a validation result. |
-| [`Infrastructure/`](../Icomatic/Infrastructure) | Console messages, interactive prompts, tables, and file trees, with interfaces in `Contracts/`. |
-| [`Commons/`](../Icomatic/Commons) | Shared URL and enum display helpers. |
+| [`Program.cs`](../src/Icomatic/Program.cs) | Entry point, command definitions, dependency registration, and command dispatch. |
+| [`Commands/`](../src/Icomatic/Commands) | Coordinates generation, template listing, and template details. Handlers share `ICommandHandler` and `BaseCommandHandler`. |
+| [`Services/`](../src/Icomatic/Services) | Template lookup, icon generation, image style operations, and image downloading. Interfaces live in `Contracts/`. |
+| [`Core/Domain/Models/`](../src/Icomatic/Core/Domain/Models) | Image wrapper, dimensions, supported formats, and icon styles. |
+| [`Core/Domain/Templates/`](../src/Icomatic/Core/Domain/Templates) | Built-in template categories and their output definitions. |
+| [`Core/Processing/`](../src/Icomatic/Core/Processing) | ImageMagick operations for rounded corners and circular masks. |
+| [`Core/Validation/`](../src/Icomatic/Core/Validation) | Validates generation arguments, prompts for missing selections, and returns a validation result. |
+| [`Infrastructure/`](../src/Icomatic/Infrastructure) | Console messages, interactive prompts, tables, and file trees, with interfaces in `Contracts/`. |
+| [`Commons/`](../src/Icomatic/Commons) | Shared URL and enum display helpers. |
 
 These folders separate responsibilities within the executable. They are not
 separate assemblies: for example, validation uses console prompt interfaces, and
@@ -133,7 +133,7 @@ dependency restore. They do not exercise actual downloads or file generation.
 Run the tests from the repository root:
 
 ```bash
-dotnet test Icomatic.Test/Icomatic.Test.csproj
+dotnet test src/Icomatic.Test/Icomatic.Test.csproj
 ```
 
 See the [README](../README.md) for build commands and usage examples. Shared method
