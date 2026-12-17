@@ -20,8 +20,8 @@ the latest installed compatible feature band and patch, excluding prereleases.
 Self-contained releases use .NET runtime 10.0.14.
 
 ```bash
-dotnet restore Icomatic.sln
-dotnet build Icomatic.sln --no-restore -c Release
+dotnet restore Icomatic.slnx
+dotnet build Icomatic.slnx --no-restore -c Release
 dotnet test Icomatic.Test/Icomatic.Test.csproj --no-build --no-restore -c Release
 dotnet publish Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release
 dotnet publish Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release
