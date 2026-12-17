@@ -22,9 +22,9 @@ Self-contained releases use .NET runtime 10.0.14.
 ```bash
 dotnet restore Icomatic.slnx
 dotnet build Icomatic.slnx --no-restore -c Release
-dotnet test Icomatic.Test/Icomatic.Test.csproj --no-build --no-restore -c Release
-dotnet publish Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release
-dotnet publish Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release
+dotnet test src/Icomatic.Test/Icomatic.Test.csproj --no-build --no-restore -c Release
+dotnet publish src/Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release
+dotnet publish src/Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release
 ```
 
 The xUnit project, `Icomatic.Test`, covers resizing, transparent masks, output

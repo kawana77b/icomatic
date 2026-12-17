@@ -31,10 +31,10 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore Icomatic/Icomatic.csproj
+        run: dotnet restore src/Icomatic/Icomatic.csproj
 
       - name: Build Program
-        run: dotnet build Icomatic/Icomatic.csproj --no-restore -c Release
+        run: dotnet build src/Icomatic/Icomatic.csproj --no-restore -c Release
 
       - name: Set Tag
         env:
@@ -46,10 +46,10 @@ jobs:
           "VERSION=$($env:RELEASE_TAG.Substring(1))" >> "$env:GITHUB_ENV"
 
       - name: Publish Program for Windows
-        run: dotnet publish Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release --property Version="$env:VERSION" --output "./publish/${env:PACKAGE_NAME}_win_x64"
+        run: dotnet publish src/Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release --property Version="$env:VERSION" --output "./publish/${env:PACKAGE_NAME}_win_x64"
 
       - name: Publish Program for Linux
-        run: dotnet publish Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release --property Version="$env:VERSION" --output "./publish/${env:PACKAGE_NAME}_linux_x64"
+        run: dotnet publish src/Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release --property Version="$env:VERSION" --output "./publish/${env:PACKAGE_NAME}_linux_x64"
 
       - name: Zip
         run: |
