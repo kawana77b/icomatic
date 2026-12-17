@@ -13,7 +13,7 @@ Upgrade to the latest stable LTS and compatible dependencies, then verify that t
 - For a new maintenance task, fetch main and create and check out a `codex/` branch from the latest fetched `origin/main` commit. Record the starting SHA and verify that it matches. Continue on the existing task branch for follow-up changes to the same task.
 - Read these files and search for additional configuration, projects, and workflows:
   - `global.json`: SDK baseline, rollForward, and prerelease policy.
-  - `Icomatic/Icomatic.csproj`: TargetFramework, RuntimeFrameworkVersion, PackageReference, and publishing settings.
+  - `src/Icomatic/Icomatic.csproj`: TargetFramework, RuntimeFrameworkVersion, PackageReference, and publishing settings.
   - `.github/workflows/release.yml`: SDK, every uses entry, and commands from restore through release.
   - `README.md`, `licenses.txt`, and `Makefile`: development instructions and bundled licenses.
 - This image-generation CLI ships self-contained, trimmed, single-file builds for Windows x64 and Linux x64. Verify these distribution requirements after upgrading.
@@ -49,12 +49,12 @@ Treat a successful application build and a correct release workflow as separate 
 Adapt these checks to the current project configuration:
 
 ```powershell
-dotnet restore Icomatic/Icomatic.csproj
-dotnet build Icomatic/Icomatic.csproj --no-restore -c Release
-dotnet publish Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release -o artifacts/publish/win-x64
-dotnet publish Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release -o artifacts/publish/linux-x64
-dotnet list Icomatic/Icomatic.csproj package --outdated --include-transitive
-dotnet list Icomatic/Icomatic.csproj package --vulnerable --include-transitive
+dotnet restore src/Icomatic/Icomatic.csproj
+dotnet build src/Icomatic/Icomatic.csproj --no-restore -c Release
+dotnet publish src/Icomatic/Icomatic.csproj --no-restore -r win-x64 -c Release -o artifacts/publish/win-x64
+dotnet publish src/Icomatic/Icomatic.csproj --no-restore -r linux-x64 -c Release -o artifacts/publish/linux-x64
+dotnet list src/Icomatic/Icomatic.csproj package --outdated --include-transitive
+dotnet list src/Icomatic/Icomatic.csproj package --vulnerable --include-transitive
 ```
 
 - When changing CI, execute the actual commands from its YAML in a clean working copy, from restore through ZIP creation. Running only similar commands from the examples above does not constitute verification of the workflow.
